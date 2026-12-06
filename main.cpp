@@ -11,11 +11,11 @@ int main() {
         std::cout << "\n==============================\n"
         << "   FCAI Board Games Menu\n"
         <<"==============================\n";
-        std::cout << "\n1. Infinity XO\n";
-        std::cout << "2. Numerical Game\n";
-        std::cout << "0. Exit\n";
-        std::cout << "Choice: ";
-        std::cin >> choice;
+        std::cout<< "\n1. Infinity XO\n";
+        std::cout<< "2. Numerical Game\n";
+        std::cout<< "0. Exit\n";
+        std::cout<< "Choice: ";
+        std::cin>> choice;
 
         switch (choice) {
             case 1: {
