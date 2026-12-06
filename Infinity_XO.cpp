@@ -97,18 +97,28 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> InfinityConsoleUI::setup_playe
         std::cout<<"Enter Player "<<(i + 1)<<" name: ";
         std::cin>>name;
 
-        std::cout<<"Choose Player "<< (i + 1)<<" type:\n"
-                  <<"1. Human\n"
-                  <<"2. Random Computer\n"
-                  <<"Choice:";
-        std::cin>>choice;
-
         char symbol= (i== 0)? 'X':'O';
-        if (choice== 2) {
-            players[i]= std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
-        } else {
-            players[i]= std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+
+        while (true) {
+            std::cout<<"Choose Player "<< (i + 1)<<" type:\n"
+                    <<"1. Human\n"
+                    <<"2. Random Computer\n"
+                    <<"3. Smart AI\n"
+                    <<"Choice:";
+            std::cin>>choice;
+
+            char symbol= (i== 0)? 'X':'O';
+            if (choice== 2) {
+                players[i]= std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+            } else if (choice== 3) {
+                std::cout<<"Smart AI is not implemented yet. Please choose another option.\n";
+            } else if (choice== 1) {
+                players[i]= std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+            } else {
+                std::cout<<"Invalid choice. Please try again.\n";
+            }
         }
+        
     }
 
     return players;

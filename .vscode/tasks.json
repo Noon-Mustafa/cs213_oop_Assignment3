@@ -1,0 +1,32 @@
+
+{
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: cl.exe build active file",
+            "command": "cl.exe",
+            "args": [
+                "/std:c++17",
+                "/Zi",
+                "/EHsc",
+                "/nologo", 
+                "/Fe${workspaceFolder}\\main.exe",
+                "${workspaceFolder}\\main.cpp",
+                "${workspaceFolder}\\Infinity_XO.cpp",
+                "${workspaceFolder}\\Numerical_Game.cpp"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$msCompile"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Build using MSVC"
+        }
+    ],
+    "version": "2.0.0"
+}
