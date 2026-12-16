@@ -7,6 +7,8 @@
 #include "Memory_Game.h"
 #include "Diamond.h"
 #include "Misere_Game.h"
+#include "Word_Game.h"
+#include "5by5XO_Game.h"
 
 int main() {
     int choice;
@@ -71,6 +73,24 @@ int main() {
             case 5: {
                 auto ui = std::make_shared<MemoryConsoleUI>();
                 auto board = std::make_shared<MemoryBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> game(board, players, ui);
+                game.run();
+                break;
+            }
+
+            case 8:{
+                auto ui = std::make_shared<FiveByFiveConsoleUI>();
+                auto board = std::make_shared<FiveByFiveBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> game(board, players, ui);
+                game.run();
+                break;
+            }
+
+            case 9:{
+                auto ui = std::make_shared<WordConsoleUI>();
+                auto board = std::make_shared<WordBoard>();
                 auto players = ui->setup_players();
                 bgf::GameEngine<char> game(board, players, ui);
                 game.run();
