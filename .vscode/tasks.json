@@ -16,7 +16,12 @@
                 "${workspaceFolder}\\Numerical_Game.cpp",
                 "${workspaceFolder}\\Memory_Game.cpp",
                 "${workspaceFolder}\\PyramidBoard.cpp",
-                "${workspaceFolder}\\Board4x4.cpp"
+                "${workspaceFolder}\\Board4x4.cpp",
+                "${workspaceFolder}\\Word_Game.cpp",
+                "${workspaceFolder}\\5by5Xo_Game.cpp",
+                "${workspaceFolder}\\Diamond.cpp",
+                "${workspaceFolder}\\Misere_Game.cpp"
+
             ],
             "options": {
                 "cwd": "${fileDirname}"
