@@ -5,6 +5,8 @@
 #include "Board4x4.h"
 #include "PyramidBoard.h"
 #include "Memory_Game.h"
+#include "Diamond.h"
+#include "Misere_Game.h"
 
 int main() {
     int choice;
@@ -74,6 +76,26 @@ int main() {
                 game.run();
                 break;
             }
+
+            case 10:{
+                auto ui = std::make_shared<MisereConsoleUI>();
+                auto board = std::make_shared<MisereBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> game(board, players, ui);
+                game.run();
+                break;
+            }
+
+            case 11: {
+                auto ui = std::make_shared<DiamondConsoleUI>();
+                auto board = std::make_shared<DiamondBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> game(board, players, ui);
+                game.run();
+                break;
+            }
+
+
             case 0:
                 return 0;
             default:
