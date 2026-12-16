@@ -13,7 +13,10 @@
                 "/Fe${workspaceFolder}\\main.exe",
                 "${workspaceFolder}\\main.cpp",
                 "${workspaceFolder}\\Infinity_XO.cpp",
-                "${workspaceFolder}\\Numerical_Game.cpp"
+                "${workspaceFolder}\\Numerical_Game.cpp",
+                "${workspaceFolder}\\Memory_Game.cpp",
+                "${workspaceFolder}\\PyramidBoard.cpp",
+                "${workspaceFolder}\\Board4x4.cpp"
             ],
             "options": {
                 "cwd": "${fileDirname}"

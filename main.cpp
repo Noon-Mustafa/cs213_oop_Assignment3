@@ -2,6 +2,9 @@
 #include <memory>
 #include "Infinity_XO.h"
 #include "Numerical_Game.h"
+#include "Board4x4.h"
+#include "PyramidBoard.h"
+#include "Memory_Game.h"
 
 int main() {
     int choice;
@@ -13,6 +16,15 @@ int main() {
         <<"==============================\n";
         std::cout<< "\n1. Infinity XO\n";
         std::cout<< "2. Numerical Game\n";
+        std::cout<< "3. 4x4 XO\n";
+        std::cout<< "4. Pyramid XO\n";
+        std::cout<< "5. Memory XO\n";
+        std::cout<< "6. SUS\n";
+        std::cout<< "7. Four-in-a-Row\n";
+        std::cout<< "8. 5x5 XO\n";
+        std::cout<< "9. Word Game\n";
+        std::cout<< "10. Misere(Inverse) XO\n";
+        std::cout<< "11. Diamond XO\n";
         std::cout<< "0. Exit\n";
         std::cout<< "Choice: ";
         std::cin>> choice;
@@ -26,11 +38,39 @@ int main() {
                 game.run();
                 break;
             }
+
             case 2: {
                 auto ui = std::make_shared<NumericalConsoleUI>();
                 auto board = std::make_shared<NumericalBoard>();
                 auto players = ui->setup_players();
                 bgf::GameEngine<int> game(board, players, ui);
+                game.run();
+                break;
+            }
+
+            case 3: {
+                auto ui = std::make_shared<Board4x4ConsoleUI>();
+                auto board = std::make_shared<Board4x4>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> game(board, players, ui);
+                game.run();
+                break;
+            }
+
+            case 4: {
+                auto ui = std::make_shared<PyramidConsoleUI>();
+                auto board = std::make_shared<PyramidBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> game(board, players, ui);
+                game.run();
+                break;
+            }
+             
+            case 5: {
+                auto ui = std::make_shared<MemoryConsoleUI>();
+                auto board = std::make_shared<MemoryBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> game(board, players, ui);
                 game.run();
                 break;
             }
