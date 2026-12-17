@@ -32,6 +32,7 @@ int main() {
         std::cout<< "9. Word Game\n";
         std::cout<< "10. Misere(Inverse) XO\n";
         std::cout<< "11. Diamond XO\n";
+        std::cout<< "12.XO(classic)\n";
         std::cout<< "0. Exit\n";
         std::cout<< "Choice: ";
         std::cin>> choice;
@@ -137,7 +138,15 @@ int main() {
                 break;
             }
 
-
+            case 12:{
+                auto ui = std::make_shared<XOConsoleUI>();
+                auto board = std::make_shared<XOBoard>();
+                auto players = ui->setup_players();
+                bgf::GameEngine<char> game(board, players, ui);
+                game.run();
+                break;
+            }
+            
             case 0:
                 return 0;
             default:
