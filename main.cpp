@@ -11,6 +11,7 @@
 #include "5by5XO_Game.h"
 #include "FourInARow.h"
 #include "SUS.h"
+#include"XO_Game.h"
 
 
 int main() {
