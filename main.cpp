@@ -58,7 +58,7 @@ int main() {
             }
 
             case 3: {
-                auto ui = std::make_shared<Board4x4ConsoleUI>();
+                auto ui = std::make_shared<Board4x4UI>();
                 auto board = std::make_shared<Board4x4>();
                 auto players = ui->setup_players();
                 bgf::GameEngine<char> game(board, players, ui);
