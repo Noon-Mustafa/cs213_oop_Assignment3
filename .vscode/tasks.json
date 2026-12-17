@@ -20,7 +20,11 @@
                 "${workspaceFolder}\\Word_Game.cpp",
                 "${workspaceFolder}\\5by5Xo_Game.cpp",
                 "${workspaceFolder}\\Diamond.cpp",
-                "${workspaceFolder}\\Misere_Game.cpp"
+                "${workspaceFolder}\\Misere_Game.cpp",
+                "${workspaceFolder}\\XO_Game.cpp",
+                "${workspaceFolder}\\SUS.cpp",
+                "${workspaceFolder}\\FourInARow.cpp"
+                
 
             ],
             "options": {
