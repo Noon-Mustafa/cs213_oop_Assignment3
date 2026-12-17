@@ -10,6 +10,7 @@
 #include "Word_Game.h"
 #include "5by5XO_Game.h"
 #include "FourInARow.h"
+#include "SUS.h"
 
 
 int main() {
@@ -80,6 +81,17 @@ int main() {
                 game.run();
                 break;
             }
+
+            case 6:{
+                auto ui = std::make_shared<SUSUI>();
+                auto board = std::make_shared<SUSBoard>();
+                ui->set_board(board);
+               auto players = ui->setup_players();
+                bgf::GameEngine<char> game(board, players, ui);
+                game.run();
+                break;
+            }
+            
             case 7:{ 
                 auto ui = std::make_shared<FourInARowUI>();
                 auto board = std::make_shared<FourInARowBoard>();
